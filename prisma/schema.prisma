@@ -11,3 +11,16 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
+
+
+model Listing {
+  id             Int      @id @default(autoincrement())
+  keyword        String
+  title          String
+  generatedTitle String?
+  shopName       String?
+  price          String?
+  reviewText     String?
+  listingUrl     String?
+  scrapedAt      DateTime @default(now())
+}
